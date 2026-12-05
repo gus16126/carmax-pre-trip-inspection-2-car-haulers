@@ -95,3 +95,6 @@ Stores up to 50 previous completed inspections.
 * **2026-12-05 (v8)**:
   - Switched the service worker fetch strategy from "cache first" to "network first with cache fallback" (bypasses HTTP cache) so updates appear immediately when online — still fully offline-capable via cache fallback.
   - Incremented PWA cache version to `v8`.
+* **2026-12-05 (v9)**:
+  - Compressed all reference photos: converted 29 PNG screenshots to optimized JPEG (quality 85), cutting the total image footprint from ~100 MB to ~24 MB. Updated all `index.html` hrefs and `sw.js` ASSETS to `.jpg`; removed the old PNGs.
+  - Incremented PWA cache version to `v9`.
