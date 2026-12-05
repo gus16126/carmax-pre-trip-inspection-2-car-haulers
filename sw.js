@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pre-trip-cache-v4';
+const CACHE_NAME = 'pre-trip-cache-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,11 @@ const ASSETS = [
   './CDL_Step 2-Front_Cab_Inspection.jpg',
   './CDL_Top_Radiator_Hose.jpg',
   './CDL_Water_Pump.jpg',
-  './CDL_Wheel_Rim_Inside.jpg'
+  './CDL_Wheel_Rim_Inside.jpg',
+  './air-pressure-gauge.png',
+  './tire-tread-depth.png',
+  './hazard-lights-on.png',
+  './truck-key-in-pocket.png'
 ];
 
 // Install Event

@@ -80,3 +80,8 @@ Stores up to 50 previous completed inspections.
   - Implemented interactive zoom-and-pan support for lightbox photos (2.5x toggle on tap/click with touch dragging/swiping).
   - Added a visual helper subtitle in the lightbox caption (`🔍 Tap image to zoom / drag to pan`) for user instructions and PWA update confirmation.
   - Incremented PWA cache version to `v4` in `sw.js` and added `CDL_Wheel_Rim_Inside.jpg` to assets cache list.
+* **2026-12-04 (v5)**:
+  - Migrated ELD references from MY20 to Samsara (Step 1: "Log into Samsara and Start HOS", "Begin Pre-Trip in Samsara").
+  - Added reference photos to Step 1 items 8, 9, 11, and 12 (tread depth gauge, air pressure gauge, hazard lights, truck key): `tire-tread-depth.png`, `air-pressure-gauge.png`, `hazard-lights-on.png`, `truck-key-in-pocket.png`.
+  - Added `.png` support to the lightbox photo selector.
+  - Incremented PWA cache version to `v5` and registered the four new photos in the `ASSETS` cache list.
