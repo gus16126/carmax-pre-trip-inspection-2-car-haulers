@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pre-trip-cache-v5';
+const CACHE_NAME = 'pre-trip-cache-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -21,7 +21,18 @@ const ASSETS = [
   './air-pressure-gauge.png',
   './tire-tread-depth.png',
   './hazard-lights-on.png',
-  './truck-key-in-pocket.png'
+  './truck-key-in-pocket.png',
+  './samsara-1.png',
+  './samsara-2.png',
+  './samsara-3.png',
+  './work-gloves.png',
+  './windshield-wiper.png',
+  './coolant-reservoir.png',
+  './heater-hose.png',
+  './upper-radiator-hose.png',
+  './radiator-top-side-passenger.png',
+  './radiator.png',
+  './water-pump-belt.png'
 ];
 
 // Install Event

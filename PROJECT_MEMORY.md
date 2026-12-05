@@ -85,3 +85,6 @@ Stores up to 50 previous completed inspections.
   - Added reference photos to Step 1 items 8, 9, 11, and 12 (tread depth gauge, air pressure gauge, hazard lights, truck key): `tire-tread-depth.png`, `air-pressure-gauge.png`, `hazard-lights-on.png`, `truck-key-in-pocket.png`.
   - Added `.png` support to the lightbox photo selector.
   - Incremented PWA cache version to `v5` and registered the four new photos in the `ASSETS` cache list.
+* **2026-12-04 (v6)**:
+  - Added reference photos: Step 1 items 2/3/4 (Samsara login, truck number, begin pre-trip), Step 1 item 7 (work gloves), and Step 3 items 2–9 and 14 (wiper, coolant reservoir, heater hose, radiator hose, radiator/fan, water pump belt).
+  - Incremented PWA cache version to `v6` and registered all new photos in the `ASSETS` cache list.
