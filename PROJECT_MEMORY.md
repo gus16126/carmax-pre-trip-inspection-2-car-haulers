@@ -92,3 +92,6 @@ Stores up to 50 previous completed inspections.
   - Added UKG screenshots (`ukg2.png`, `ukg3.png`) to Step 1 item 3 (Select Your Truck Number) — now three photos on that step.
   - Lightbox captions now strip all "See Photo" labels so multi-photo items show a clean caption.
   - Incremented PWA cache version to `v7`.
+* **2026-12-05 (v8)**:
+  - Switched the service worker fetch strategy from "cache first" to "network first with cache fallback" (bypasses HTTP cache) so updates appear immediately when online — still fully offline-capable via cache fallback.
+  - Incremented PWA cache version to `v8`.

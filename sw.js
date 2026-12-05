@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pre-trip-cache-v7';
+const CACHE_NAME = 'pre-trip-cache-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -71,28 +71,30 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Fetch Event - Cache First with Network Fallback
+// Fetch Event - Network First with Cache Fallback (bypassing browser HTTP cache)
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+
+  const isSameOrigin = e.request.url.startsWith(self.location.origin);
+  const requestToFetch = isSameOrigin ? new Request(e.request, { cache: 'reload' }) : e.request;
+
   e.respondWith(
-    caches.match(e.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // Return cached asset immediately
-        return cachedResponse;
+    fetch(requestToFetch).then((networkResponse) => {
+      // If network returns a valid file, update the cache and serve it
+      if (networkResponse.status === 200) {
+        return caches.open(CACHE_NAME).then((cache) => {
+          cache.put(e.request, networkResponse.clone());
+          return networkResponse;
+        });
       }
-      
-      // Fallback to network
-      return fetch(e.request).then((networkResponse) => {
-        // Cache new resource if it is a valid get request to our origin
-        if (e.request.method === 'GET' && networkResponse.status === 200) {
-          return caches.open(CACHE_NAME).then((cache) => {
-            cache.put(e.request, networkResponse.clone());
-            return networkResponse;
-          });
+      return networkResponse;
+    }).catch(() => {
+      // If offline/network fails, load from local cache
+      return caches.match(e.request).then((cachedResponse) => {
+        if (cachedResponse) {
+          return cachedResponse;
         }
-        return networkResponse;
-      }).catch(() => {
-        // If both fail and request is for page, return cached index
-        if (e.request.headers.get('accept').includes('text/html')) {
+        if (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html')) {
           return caches.match('./index.html');
         }
       });
