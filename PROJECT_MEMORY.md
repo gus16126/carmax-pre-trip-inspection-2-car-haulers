@@ -88,3 +88,7 @@ Stores up to 50 previous completed inspections.
 * **2026-12-04 (v6)**:
   - Added reference photos: Step 1 items 2/3/4 (Samsara login, truck number, begin pre-trip), Step 1 item 7 (work gloves), and Step 3 items 2–9 and 14 (wiper, coolant reservoir, heater hose, radiator hose, radiator/fan, water pump belt).
   - Incremented PWA cache version to `v6` and registered all new photos in the `ASSETS` cache list.
+* **2026-12-05 (v7)**:
+  - Added UKG screenshots (`ukg2.png`, `ukg3.png`) to Step 1 item 3 (Select Your Truck Number) — now three photos on that step.
+  - Lightbox captions now strip all "See Photo" labels so multi-photo items show a clean caption.
+  - Incremented PWA cache version to `v7`.
