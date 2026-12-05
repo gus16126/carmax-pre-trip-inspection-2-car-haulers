@@ -41,7 +41,8 @@ const ASSETS = [
   './shockabsorber-ubolts-leafsprings.png',
   './castle-nut-cotter-pin-inspection.png',
   './truck-brake-components-pre-trip-guide.png',
-  './annotated-truck-brake-suspension-assembly.png'
+  './annotated-truck-brake-suspension-assembly.png',
+  './pre-trip-outside-wheel-inspection.png'
 ];
 
 // Install Event
