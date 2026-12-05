@@ -32,7 +32,8 @@ const ASSETS = [
   './upper-radiator-hose.png',
   './radiator-top-side-passenger.png',
   './radiator.png',
-  './water-pump-belt.png'
+  './water-pump-belt.png',
+  './ac-compressor.png'
 ];
 
 // Install Event
