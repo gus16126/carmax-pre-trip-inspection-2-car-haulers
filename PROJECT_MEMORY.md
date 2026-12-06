@@ -98,3 +98,6 @@ Stores up to 50 previous completed inspections.
 * **2026-12-05 (v9)**:
   - Compressed all reference photos: converted 29 PNG screenshots to optimized JPEG (quality 85), cutting the total image footprint from ~100 MB to ~24 MB. Updated all `index.html` hrefs and `sw.js` ASSETS to `.jpg`; removed the old PNGs.
   - Incremented PWA cache version to `v9`.
+* **2026-12-05 (v10)**:
+  - Hardened service worker: install no longer fails on a single bad asset (per-asset add), and non-200 network responses now fall back to the cached copy (fixes stale-image 404s during updates).
+  - Incremented PWA cache version to `v10`.

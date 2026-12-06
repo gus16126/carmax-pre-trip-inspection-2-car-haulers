@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pre-trip-cache-v9';
+const CACHE_NAME = 'pre-trip-cache-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -54,7 +54,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[Service Worker] Caching files');
-      return cache.addAll(ASSETS);
+      return Promise.all(ASSETS.map((url) => cache.add(url).catch(() => null)));
     }).then(() => self.skipWaiting())
   );
 });
@@ -91,7 +91,8 @@ self.addEventListener('fetch', (e) => {
           return networkResponse;
         });
       }
-      return networkResponse;
+      // Non-200 (e.g. stale references to removed files): fall back to cache
+      return caches.match(e.request).then((cached) => cached || networkResponse);
     }).catch(() => {
       // If offline/network fails, load from local cache
       return caches.match(e.request).then((cachedResponse) => {
