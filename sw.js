@@ -46,7 +46,8 @@ const ASSETS = [
   './no-oil-leaks-under-truck.jpg',
   './front-bumper-suspension-leaning.jpg',
   './front-axle-condition.jpg',
-  './hood-latch-passenger-side.jpg'
+  './hood-latch-passenger-side.jpg',
+  './deck-truck-underside-components.jpg'
 ];
 
 // Install Event
