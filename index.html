@@ -1668,6 +1668,7 @@ if ('serviceWorker' in navigator) {
 // ========== LIGHTBOX MODAL LOGIC ==========
 let lightboxImages = [];
 let currentLightboxIndex = 0;
+let currentGroup = null;
 
 // Zoom & Pan state variables
 let isZoomed = false;
@@ -1700,7 +1701,8 @@ function initLightbox() {
         let labelText = link.parentElement.textContent.split('🖼️ See Photo').join('').replace(/[\n\r]+/g, ' ').replace(/\s+/g, ' ').trim();
         return {
             src: link.getAttribute('href'),
-            caption: labelText
+            caption: labelText,
+            group: link.closest('.checklist-item')
         };
     });
 
@@ -1815,6 +1817,7 @@ function initLightbox() {
 function openLightbox(index) {
     const modal = document.getElementById('lightboxModal');
     currentLightboxIndex = index;
+    currentGroup = lightboxImages[index] ? lightboxImages[index].group : null;
     resetZoom();
     updateLightboxContent();
     modal.style.display = 'flex';
@@ -1829,19 +1832,37 @@ function closeLightbox() {
 }
 
 function changeLightboxImage(direction) {
-    currentLightboxIndex = (currentLightboxIndex + direction + lightboxImages.length) % lightboxImages.length;
+    const indices = getGroupIndices();
+    if (indices.length <= 1) return;
+    const pos = indices.indexOf(currentLightboxIndex);
+    currentLightboxIndex = indices[(pos + direction + indices.length) % indices.length];
     resetZoom();
     updateLightboxContent();
+}
+
+function getGroupIndices() {
+    const indices = [];
+    for (let i = 0; i < lightboxImages.length; i++) {
+        if (lightboxImages[i].group === currentGroup) indices.push(i);
+    }
+    return indices;
 }
 
 function updateLightboxContent() {
     const img = document.getElementById('lightboxImg');
     const caption = document.getElementById('lightboxCaption');
     const item = lightboxImages[currentLightboxIndex];
+    const indices = getGroupIndices();
+    const pos = indices.indexOf(currentLightboxIndex);
     if (item) {
         img.src = item.src;
-        caption.innerHTML = item.caption + ` (${currentLightboxIndex + 1}/${lightboxImages.length})<br><span style="color: #007aff; font-size: 14px; font-weight: bold; margin-top: 6px; display: inline-block;">🔍 Tap image to zoom / drag to pan</span>`;
+        const counter = indices.length > 1 ? ` (${pos + 1}/${indices.length})` : '';
+        caption.innerHTML = item.caption + counter + `<br><span style="color: #007aff; font-size: 14px; font-weight: bold; margin-top: 6px; display: inline-block;">🔍 Tap image to zoom / drag to pan</span>`;
     }
+    const prev = document.querySelector('.lightbox-prev');
+    const next = document.querySelector('.lightbox-next');
+    if (prev) prev.style.display = indices.length > 1 ? 'flex' : 'none';
+    if (next) next.style.display = indices.length > 1 ? 'flex' : 'none';
 }
 
 function appPrint() {
